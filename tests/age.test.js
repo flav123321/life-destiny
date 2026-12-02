@@ -57,3 +57,21 @@ test('médecin : coûte et peut guérir', () => {
   assert.ok(cured);
   assert.ok(l.money < 100000);
 });
+
+test('espérance de vie réaliste pour un joueur passif', async () => {
+  const { resolveEvent } = await import('../js/engine/events.js');
+  const ages = [];
+  for (let s = 1; s <= 100; s++) {
+    const rng = createRng(s * 31);
+    const l = newLife({}, rng);
+    let g = 0;
+    while (l.alive && g++ < 200) {
+      if (l.pendingEvent) resolveEvent(l, rng, 0);
+      ageUp(l, rng);
+    }
+    ages.push(l.age);
+  }
+  ages.sort((a, b) => a - b);
+  assert.ok(ages[50] >= 65, `médiane ${ages[50]}`);
+  assert.ok(ages.filter((a) => a < 40).length <= 5, `${ages.filter((a) => a < 40).length} morts avant 40 ans`);
+});

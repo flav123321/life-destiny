@@ -252,7 +252,7 @@ export const EVENTS = [
       { label: 'Ne rien faire', apply: (l) => { adjust(l, 'karma', -5); living(l, 'pere', 'mere').forEach((p) => (p.bond -= 15)); return ''; } },
     ] },
   // ——— Santé / vie quotidienne
-  { id: 'accident_velo', minAge: 6, maxAge: 70, weight: 1, text: () => 'J\'ai eu un accident de vélo.', apply: (l, r) => { adjust(l, 'health', -r.int(5, 20)); return 'Quelques points de suture.'; } },
+  { id: 'accident_velo', minAge: 6, maxAge: 70, weight: 1, text: () => 'J\'ai eu un accident de vélo.', apply: (l, r) => { adjust(l, 'health', -r.int(3, 12)); return 'Quelques points de suture.'; } },
   { id: 'regime', minAge: 16, maxAge: 80, weight: 1, text: () => 'Je me trouve en moins bonne forme que d\'habitude.',
     choices: [
       { label: 'Manger plus sainement', apply: (l) => { adjust(l, 'health', 5); return 'Je me sens mieux.'; } },
@@ -265,7 +265,7 @@ export const EVENTS = [
       { label: 'Méditer avant de dormir', apply: (l) => { adjust(l, 'happiness', 3); return 'Ça aide.'; } },
       { label: 'Regarder des séries jusqu\'à 4 h', apply: (l) => { adjust(l, 'health', -3); return 'Erreur.'; } },
     ] },
-  { id: 'intoxication', minAge: 10, maxAge: 99, weight: 1, text: (l, r) => `J'ai mangé ${pick(r, ['des huîtres douteuses', 'un kebab suspect', 'des sushis tièdes', 'un reste oublié du frigo'])}.`, apply: (l, r) => { adjust(l, 'health', -r.int(3, 10)); return 'Intoxication alimentaire.'; } },
+  { id: 'intoxication', minAge: 10, maxAge: 99, weight: 1, text: (l, r) => `J'ai mangé ${pick(r, ['des huîtres douteuses', 'un kebab suspect', 'des sushis tièdes', 'un reste oublié du frigo'])}.`, apply: (l, r) => { adjust(l, 'health', -r.int(2, 6)); return 'Intoxication alimentaire.'; } },
   { id: 'loto_ticket', minAge: 18, maxAge: 99, weight: 0.5, text: () => 'Un ticket à gratter offert par un ami !', apply: (l, r) => (r.chance(0.2) ? `J'ai gagné ${gain(l, r.int(10, 1000))} !` : 'Perdu.') },
   { id: 'chien_errant', minAge: 8, maxAge: 99, weight: 0.6, text: () => 'Un chien abandonné me suit jusque chez moi.',
     choices: [

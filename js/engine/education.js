@@ -2,6 +2,7 @@ import { MAJORS, GRADUATE, UNIVERSITY_FEE, majorName, graduateOf } from '../data
 import { addLog, adjust, clamp, local, formatMoney, living } from '../state.js';
 import { spend } from './money.js';
 
+const STAGE_INTO = { primaire: "à l'école primaire", college: 'au collège', lycee: 'au lycée' };
 const STAGE_NAMES = { primaire: "l'école primaire", college: 'le collège', lycee: 'le lycée', universite: "l'université", superieur: 'les études supérieures' };
 export const stageName = (s) => STAGE_NAMES[s] ?? 'aucune école';
 export const inSchool = (life) => life.education.stage !== 'aucune';
@@ -29,7 +30,7 @@ export function educationYearly(life, rng) {
   if (auto[life.age] && (e.stage === auto[life.age][0] || (life.age === 6 && e.stage === 'aucune'))) {
     if (life.age === 6 || e.stage === auto[life.age][0]) {
       e.stage = auto[life.age][1];
-      addLog(life, `Je suis entré${life.person.gender === 'F' ? 'e' : ''} à ${stageName(e.stage)}.`);
+      addLog(life, `Je suis entré${life.person.gender === 'F' ? 'e' : ''} ${STAGE_INTO[e.stage]}.`);
     }
   }
   if (life.age === 18 && e.stage === 'lycee') {
@@ -45,7 +46,7 @@ export function educationYearly(life, rng) {
   }
   if (e.enrolled) {
     if (e.grades < 15 && rng.chance(0.6)) {
-      addLog(life, `J'ai été renvoyé${life.person.gender === 'F' ? 'e' : ''} de ${stageName(e.stage)} à cause de mes notes.`);
+      addLog(life, `J'ai été renvoyé${life.person.gender === 'F' ? 'e' : ''} de la fac à cause de mes notes.`);
       e.enrolled = null; e.stage = 'aucune';
       adjust(life, 'happiness', -15);
       return;

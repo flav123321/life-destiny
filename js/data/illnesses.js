@@ -11,9 +11,9 @@ export const ILLNESSES = [
   { id: 'diabete', name: 'du diabète', minAge: 30, chance: 0.01, damage: 6, cure: 0.2 },
   { id: 'hypertension', name: "de l'hypertension", minAge: 35, chance: 0.02, damage: 5, cure: 0.5 },
   { id: 'arthrose', name: "de l'arthrose", minAge: 50, chance: 0.03, damage: 4, cure: 0.3 },
-  { id: 'cancer', name: 'un cancer', minAge: 30, chance: 0.006, damage: 22, cure: 0.35, deadly: true },
-  { id: 'avc', name: 'un AVC', minAge: 50, chance: 0.006, damage: 30, cure: 0.5, deadly: true },
-  { id: 'alzheimer', name: "la maladie d'Alzheimer", minAge: 65, chance: 0.01, damage: 8, smarts: -15, cure: 0.05, deadly: true },
+  { id: 'cancer', name: 'un cancer', minAge: 30, chance: 0.005, damage: 12, cure: 0.35, deadly: true },
+  { id: 'avc', name: 'un AVC', minAge: 50, chance: 0.005, damage: 14, cure: 0.5, deadly: true },
+  { id: 'alzheimer', name: "la maladie d'Alzheimer", minAge: 65, chance: 0.008, damage: 6, smarts: -15, cure: 0.05, deadly: true },
 ];
 
 export const illnessOf = (id) => ILLNESSES.find((i) => i.id === id);
