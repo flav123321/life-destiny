@@ -6,10 +6,12 @@ import { educationYearly } from './education.js';
 import { careerYearly } from './career.js';
 import { relationsYearly } from './relations.js';
 import { assetsYearly } from './activities.js';
+import { prisonYearly } from './crime.js';
 
 registerYearly(relativesYearly);
 registerYearly(relationsYearly);
 registerYearly(healthYearly);
+registerYearly(prisonYearly);
 registerYearly(educationYearly);
 registerYearly(careerYearly);
 registerYearly(assetsYearly);
