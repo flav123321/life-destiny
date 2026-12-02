@@ -40,6 +40,7 @@ export function applyJob(life, rng, jobId) {
   const old = life.job;
   life.job = { id: job.id, title: job.levels[0], salary: local(life, job.salary), performance: 50, years: 0, level: 0, partTime: !!job.partTime };
   life.retired = false;
+  life.flags.everEmployed = true;
   adjust(life, 'happiness', 8);
   return `${old ? `J'ai quitté mon poste de ${old.title}. ` : ''}J'ai été embauché${life.person.gender === 'F' ? 'e' : ''} comme ${life.job.title} pour ${formatMoney(life, life.job.salary)} par an !`;
 }
@@ -64,6 +65,7 @@ export function askPromotion(life, rng) {
     j.title = job.levels[j.level];
     j.salary = Math.round(j.salary * 1.3);
     j.years = 0;
+    life.flags.maxLevel = Math.max(life.flags.maxLevel ?? 0, j.level);
     adjust(life, 'happiness', 10);
     return `J'ai été promu${life.person.gender === 'F' ? 'e' : ''} ${j.title} ! Nouveau salaire : ${formatMoney(life, j.salary)}.`;
   }
