@@ -7,6 +7,7 @@ import { careerYearly } from './career.js';
 import { relationsYearly } from './relations.js';
 import { assetsYearly } from './activities.js';
 import { prisonYearly } from './crime.js';
+import { eventsYearly } from './events.js';
 
 registerYearly(relativesYearly);
 registerYearly(relationsYearly);
@@ -16,5 +17,6 @@ registerYearly(educationYearly);
 registerYearly(careerYearly);
 registerYearly(assetsYearly);
 registerYearly(moneyYearly);
+registerYearly(eventsYearly);
 
 export { ageUp };
