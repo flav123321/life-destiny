@@ -3,10 +3,12 @@ import { registerYearly, ageUp } from './age.js';
 import { healthYearly, relativesYearly } from './health.js';
 import { moneyYearly } from './money.js';
 import { educationYearly } from './education.js';
+import { careerYearly } from './career.js';
 
 registerYearly(relativesYearly);
 registerYearly(healthYearly);
 registerYearly(educationYearly);
+registerYearly(careerYearly);
 registerYearly(moneyYearly);
 
 export { ageUp };
