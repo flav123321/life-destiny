@@ -5,12 +5,14 @@ import { moneyYearly } from './money.js';
 import { educationYearly } from './education.js';
 import { careerYearly } from './career.js';
 import { relationsYearly } from './relations.js';
+import { assetsYearly } from './activities.js';
 
 registerYearly(relativesYearly);
 registerYearly(relationsYearly);
 registerYearly(healthYearly);
 registerYearly(educationYearly);
 registerYearly(careerYearly);
+registerYearly(assetsYearly);
 registerYearly(moneyYearly);
 
 export { ageUp };
